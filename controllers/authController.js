@@ -1,0 +1,109 @@
+const User = require("../models/User");
+const bcrypt = require("bcryptjs");
+const generateToken = require("../utils/generateToken");
+
+const registerUser = async(req, res) => {
+    try {
+
+        console.log("Register API Hit");
+
+        const { name, email, password } = req.body;
+
+        console.log(req.body);
+
+        const userExists = await User.findOne({ email });
+
+        if (userExists) {
+            console.log("User already exists");
+
+            return res.status(400).json({
+                message: "User already exists",
+            });
+        }
+
+        const salt = await bcrypt.genSalt(10);
+
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        const user = await User.create({
+            name,
+            email,
+            password: hashedPassword,
+        });
+
+        console.log("User Registered Successfully");
+
+        res.status(201).json({
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            token: generateToken(user._id),
+        });
+
+    } catch (error) {
+
+        console.log(error.message);
+
+        res.status(500).json({
+            message: error.message,
+        });
+    }
+};
+const loginUser = async(req, res) => {
+    try {
+
+        console.log("Login API Hit");
+
+        const { email, password } = req.body;
+
+        console.log(req.body);
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+
+            console.log("User not found");
+
+            return res.status(401).json({
+                message: "Invalid email or password",
+            });
+        }
+
+        const isMatch = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!isMatch) {
+
+            console.log("Wrong password");
+
+            return res.status(401).json({
+                message: "Invalid email or password",
+            });
+        }
+
+        console.log("Login Successful");
+
+        res.json({
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            token: generateToken(user._id),
+        });
+
+    } catch (error) {
+
+        console.log(error.message);
+
+        res.status(500).json({
+            message: error.message,
+        });
+    }
+};
+
+module.exports = {
+    registerUser,
+    loginUser,
+};

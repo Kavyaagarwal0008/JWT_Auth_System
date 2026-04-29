@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JWT Authentication System</title>
+
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- DARK MODE BUTTON -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <div class="container">
+
+        <h1>
+            <i class="fa-solid fa-shield-halved"></i> JWT Auth System
+        </h1>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <div class="tab active" id="loginTab">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </div>
+
+            <div class="tab" id="registerTab">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="active">
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email" id="loginEmail" placeholder="Enter Email" required />
+            </div>
+
+            <div class="password-box">
+
+                <i class="fa-solid fa-lock lock-icon"></i>
+
+                <input type="password" id="loginPassword" placeholder="Enter Password" required>
+
+                <span class="eye" id="loginEye">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+            </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+
+                <input type="text" id="registerName" placeholder="Enter Name" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email" id="registerEmail" placeholder="Enter Email" required />
+            </div>
+
+            <div class="password-box">
+
+                <i class="fa-solid fa-lock lock-icon"></i>
+
+                <input type="password" id="registerPassword" placeholder="Enter Password" required>
+
+                <span class="eye" id="registerEye">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-user-plus"></i>
+                Register
+            </button>
+        </form>
+
+        <!-- LOADING -->
+        <div class="loading" id="loading">
+
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="message" id="message"></div>
+
+        <!-- PROFILE -->
+        <div class="profile" id="profileBox">
+
+            <div class="profile-header">
+
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h2>User Profile</h2>
+                    <p class="profile-subtitle">
+                        Authentication Successful
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-info">
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="profileName"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="profileEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+                    <span id="profileRole"></span>
+                </p>
+
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

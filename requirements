@@ -1,0 +1,12 @@
+npm install express mongoose dotenv bcryptjs jsonwebtoken cookie-parser cors
+
+
+
+npm install --save-dev nodemon
+
+package.json setup
+
+"scripts": {
+  "start": "node server.js",
+  "dev": "nodemon server.js"
+}
